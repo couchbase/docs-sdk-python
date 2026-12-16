@@ -29,6 +29,53 @@ All patch releases for each dot minor release should be API compatible, and safe
 any changes to expected behavior are noted in the release notes that follow.
 
 
+=== Version 4.7.1 (16 December 2026)
+
+Version 4.7.1 is the next patch release of the fourth generation Python SDK, bringing a number of fixes.
+
+[source,bash]
+----
+$ python3 -m pip install couchbase==4.7.1
+----
+
+*API Docs:* http://docs.couchbase.com/sdk-api/couchbase-python-client-4.7.1/
+
+
+==== Fixes
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2071[PYCBC-2071]:
+Fixed source builds that use the CPM cache without downloading the CA bundle, and the OpenSSL download on Windows.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2077[PYCBC-2077]:
+`wait_until_ready()` now accepts an `Online` cluster when waiting for `Degraded`, and rejects `Offline`.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2078[PYCBC-2078]:
+Aligned threshold log fields and the durability span attribute with the SDK specification.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2080[PYCBC-2080]:
+Fixed missing bucket and scope span attributes for query and analytics when the bucket name contains a `.`.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2081[PYCBC-2081]:
+Fixed a key-value operation being sent after it had already timed out; this case now raises `UnAmbiguousTimeoutException`.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2102[PYCBC-2102]:
+Fixed operations on a named collection occasionally being sent to the default collection.
+
+
+==== Underlying {cpp} SDK Core Changes
+
+===== Fixes
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-1219[CXXCBC-1219]:
+Added backoff to key-value reconnects, and allowed more time for slow logins.
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-1220[CXXCBC-1220]:
+A key-value command that has already completed is no longer sent.
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-1238[CXXCBC-1238]:
+Added locking to the collection ID cache.
+
+
 === Version 4.7.0 (20 November 2026)
 
 Version 4.7.0 is a minor release of the fourth generation Python SDK.
@@ -355,6 +402,56 @@ Inside a transaction, `get_multi()` does not see documents the same attempt repl
 We always recommend using the latest version of the SDK -- it contains all of the latest security patches and support for new and upcoming features.
 All patch releases for each dot minor release should be API compatible, and safe to upgrade;
 any changes to expected behavior are noted in the release notes that follow.
+
+
+=== Version 4.6.5 (16 December 2026)
+
+Version 4.6.5 is the next patch release of the fourth generation Python SDK, bringing a number of fixes.
+
+[source,bash]
+----
+$ python3 -m pip install couchbase==4.6.5
+----
+
+*API Docs:* http://docs.couchbase.com/sdk-api/couchbase-python-client-4.6.5/
+
+
+==== Fixes
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2044[PYCBC-2044]:
+Building from the source distribution now embeds the Mozilla CA bundle.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2076[PYCBC-2076]:
+Fixed user and group management dropping fields, and eventing function URL binding auth being dropped.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2081[PYCBC-2081]:
+Fixed a key-value operation being sent after it had already timed out; this case now raises `UnAmbiguousTimeoutException`.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2086[PYCBC-2086]:
+Transactional query rows are now decoded with the serializer set in `ClusterOptions`.
+
+* https://jira.issues.couchbase.com/browse/PYCBC-2102[PYCBC-2102]:
+Fixed operations on a named collection occasionally being sent to the default collection.
+
+
+==== Underlying {cpp} SDK Core Changes
+
+===== Fixes
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-841[CXXCBC-841]:
+Fixed bucket updates failing against Couchbase Server 8.1.
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-864[CXXCBC-864]:
+Fixed thread-safety races in transactions.
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-1152[CXXCBC-1152]:
+A key-value command that has already completed is no longer sent.
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-1219[CXXCBC-1219]:
+Added backoff to key-value reconnects, and allowed more time for slow logins.
+
+* https://jira.issues.couchbase.com/browse/CXXCBC-1238[CXXCBC-1238]:
+Added locking to the collection ID cache.
 
 
 === Version 4.6.4 (27 October 2026)
