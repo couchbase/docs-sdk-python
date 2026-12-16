@@ -8,7 +8,7 @@ asciidoc:
   attributes:
     page-nav-header-levels: 2
     server_version: '8.0.3'
-    sdk_current_version: '4.7.0'
+    sdk_current_version: '4.7.1'
     sdk_dot_minor: '4.7'
     sdk_dot_major: '4.x'
     python-min-version: '3.11'
