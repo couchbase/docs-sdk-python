@@ -4,7 +4,6 @@
 :description: Install, connect, try. A quick start guide to get you up and running with Couchbase and the {name-sdk}.
 :forum-link: https://www.couchbase.com/forums/c/python-sdk/10
 :page-partial:
-:complete-code-include: include::devguide:example$python/cloud.py[]
 
 
 
@@ -104,7 +103,20 @@ include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=ide]
 
 === Grab the Code
 
-include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=complete-code]
+If you're all set up and in a real hurry, just grab this code sample and add in your Capella details.
+
+.Complete Hello World code sample [*Click to open or collapse the listing*]
+[%collapsible]
+====
+[source,python]
+----
+include::devguide:example$python/cloud.py[tags=**]
+----
+====
+
+Otherwise, read on as we introduce the CRUD API and connection to Capella or self-managed Couchbase Server.
+
+TIP: There's a *View* link to the complete sample code on GitHub above each of the snippets on the page, and a *Copy* icon to grab just the snippet shown.
 
 
 
