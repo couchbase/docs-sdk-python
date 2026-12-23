@@ -116,7 +116,7 @@ The document key is the username, and the value is a JSON object of the form:
 ----
 
 NOTE: The document key is a lowercase version of the provided username -- this means that different usernames can refer to the same document. 
-For example, if a user signs up with the username `Douglas Reynholm`, a different user can't sign up with the username `douglas reynholm`, as both resolve to the same document key.
+For example, if a user signs up with the username `Jane Smith`, a different user can't sign up with the username `jane smith`, as both resolve to the same document key.
 
 See xref:howtos:kv-operations.adoc[Data Operations] for more information about K/V operations.
 
