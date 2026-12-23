@@ -40,39 +40,51 @@ A possible report looks like this (prettified for better readability):
 ----
 {
    "meta":{
-      "emit_interval_s":10
+      "emit_interval_s":10.0
    },
-   "query":{
-      "127.0.0.1":{
-         "total_count":9411,
-         "percentiles_us":{
-            "50.0":544.767,
-            "90.0":905.215,
-            "99.0":1589.247,
-            "99.9":4095.999,
-            "100.0":100663.295
+   "operations":{
+      "query":{
+         "query":{
+            "total_count":9411,
+            "percentiles_us":{
+               "50.0":544,
+               "90.0":905,
+               "99.0":1589,
+               "99.9":4095,
+               "100.0":100671
+            }
          }
-      }
-   },
-   "kv":{
-      "127.0.0.1":{
-         "total_count":9414,
-         "percentiles_us":{
-            "50.0":155.647,
-            "90.0":274.431,
-            "99.0":544.767,
-            "99.9":1867.775,
-            "100.0":574619.647
+      },
+      "kv":{
+         "get":{
+            "total_count":9414,
+            "percentiles_us":{
+               "50.0":155,
+               "90.0":274,
+               "99.0":544,
+               "99.9":1867,
+               "100.0":574975
+            }
+         },
+         "upsert":{
+            "total_count":3127,
+            "percentiles_us":{
+               "50.0":180,
+               "90.0":301,
+               "99.0":602,
+               "99.9":1998,
+               "100.0":8919
+            }
          }
       }
    }
 }
 ----
 
-Each report contains one object for each service that got used and is further separated on a per-node basis so they can be analyzed in isolation.
+Each report contains an object for each service that got used, and that object contains an object for each operation called on the service.
 
-For each service / host combination, a total amount of recorded requests is reported, as well as percentiles from a histogram in microseconds. 
-The meta section on top contains information such as the emit interval in seconds so tooling can later calculate numbers like requests per second.
+For each operation, a total amount of recorded requests is reported, as well as percentiles from a histogram in microseconds.
+The `meta` section contains the emit interval in seconds, so tooling can later calculate numbers like requests per second.
 
 The `LoggingMeter` can be configured via `ClusterMetricsOptions` as shown above.
 The following table shows the currently available properties:
