@@ -44,6 +44,31 @@ include::devguide:example$python/cert-auth.py[tag=auth,indent=0]
 ----
 
 
+include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=jwt-auth]
+
+[source,python]
+----
+from couchbase.auth import JwtAuthenticator
+from couchbase.cluster import Cluster
+from couchbase.options import ClusterOptions
+
+
+# Replace get_token() with code that gets a token from your identity provider.
+token = get_token()
+
+cluster = Cluster.connect('couchbases://your-ip',
+                  ClusterOptions(JwtAuthenticator(token)))
+----
+
+include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=jwt-refresh]
+
+[source,python]
+----
+new_token = get_token()
+cluster.set_authenticator(JwtAuthenticator(new_token))
+----
+
+
 include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=ldap]
 
 [source,python]
