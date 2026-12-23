@@ -25,6 +25,12 @@ It takes a `SearchRequest`, which holds a Search query (`SearchQuery`), a `Vecto
 
 The older `cluster.search_query()`, which takes a `SearchQuery` directly, is deprecated.
 
+The examples search an index called `travel-sample-index`.
+
+:search-index: travel-sample-index
+
+include::{version-common}@sdk:shared:partial$search-index-prerequisites.adoc[]
+
 We will perform a Search query here - see the <<vector-search>> section for examples of that.
 
 [source,python]
