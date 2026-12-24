@@ -1,3 +1,5 @@
+import time
+
 from couchbase.cluster import Cluster
 from couchbase.auth import PasswordAuthenticator
 from couchbase.management.options import CreatePrimaryQueryIndexOptions
@@ -89,7 +91,8 @@ user_cluster = Cluster.connect(
 user_cluster.users().change_password(new_password)
 user_cluster.close()
 
-# Connect again with the new password.
+# Give the new password a moment to apply, then connect again.
+time.sleep(1)
 user_cluster = Cluster.connect(
     "couchbase://your-ip",
     authenticator=PasswordAuthenticator(username, new_password))
