@@ -185,10 +185,12 @@ include::devguide:example$python/kv_operations.py[tag=remove_durability]
 
 == Expiration / TTL
 
-We already touched on how to set `Expiry` on an operation but we didn't discuss how to handle extending that expiry time.
+We already touched on how to set `Expiry` on an operation but we didn't discuss how to change the expiry of an existing document.
 By default, Couchbase documents do not expire, but transient or temporary data may be needed for user sessions, caches, or other temporary documents.
 You can use expiration values on documents to handle transient data.
-To prevent a document that already has expiry from expiring you can use `Touch` operations which will extend the expiry by the time specified.
+To give an existing document a new expiry without changing its content, use `touch`.
+The new expiry replaces any existing one, and is counted from the time of the operation.
+For example, `timedelta(seconds=10)` sets the document to expire 10 seconds after the operation, however much time it had left.
 
 [source,python]
 ----
