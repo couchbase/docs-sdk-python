@@ -134,6 +134,9 @@ For metrics, add this logic to the application:
 include::devguide:example$python/otel_otlp_metrics.py[tag=metrics-otel-prometheus,indent=0]
 ----
 
+The SDK records operation durations in seconds, and most operations take milliseconds or less.
+The example uses a `View` to set histogram boundaries that match, so that the percentiles you calculate from the histogram are meaningful.
+
 At this point the SDK is hooked up with the OpenTelemetry metrics and will emit them to the exporter.
 
 A `db.client.operation.duration` histogram is exported, which will appear in Prometheus as `db_client_operation_duration_seconds_bucket`.
