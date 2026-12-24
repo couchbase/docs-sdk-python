@@ -72,6 +72,7 @@ Here is the list of parameters available:
 | max_ttl | timedelta | The default maximum time-to-live to apply to documents in the bucket. (note: This option is only available for Couchbase and Ephemeral buckets in Couchbase Enterprise Edition.) | true
 | compression_mode | CompressionMode | The compression mode to apply to documents in the bucket. (note: This option is only available for Couchbase and Ephemeral buckets in Couchbase Enterprise Edition.) | true
 | conflict_resolution_type | ConflictResolutionType | The conflict resolution type to apply to conflicts on the bucket, defaults to `seqno` | false
+| storage_backend | StorageBackend | The storage engine to use for a Couchbase bucket: `COUCHSTORE` or `MAGMA`. If you do not set it, Couchbase Server chooses the default. Magma requires Couchbase Server Enterprise Edition. For more information, see xref:server:learn:buckets-memory-and-storage/storage-engines.adoc[Storage Engines]. | false (note: to change it later, see xref:server:manage:manage-buckets/migrate-bucket.adoc[Migrate a Bucket's Storage Backend])
 |====
 
 
