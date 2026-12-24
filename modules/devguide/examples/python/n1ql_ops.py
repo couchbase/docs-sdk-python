@@ -117,6 +117,14 @@ result = cluster.query(
     QueryOptions(read_only=True))
 # end::read_only[]
 
+# tag::timeout[]
+from datetime import timedelta
+
+result = cluster.query(
+    "SELECT ts.* FROM `travel-sample`.inventory.hotel ts LIMIT 10",
+    QueryOptions(timeout=timedelta(seconds=10)))
+# end::timeout[]
+
 # tag::scope[]
 agent_scope = bucket.scope("inventory")
 
