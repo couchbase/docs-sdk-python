@@ -103,7 +103,7 @@ include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=ide]
 
 === Grab the Code
 
-If you're all set up and in a real hurry, just grab this code sample and add in your Capella details.
+If you're all set up, copy this code sample and add your Capella details.
 
 .Complete Hello World code sample [*Click to open or collapse the listing*]
 [%collapsible]
