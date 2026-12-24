@@ -7,7 +7,7 @@
 
 The Collections feature in Couchbase Server is fully implemented in the 3.2 API version of the Couchbase SDK.
 
-Information on _Collections_ can be found in the xref:{version-server}@server:learn:data:scopes-and-collections.adoc[server docs].
+Information on _Collections_ can be found in the xref:{version-server}@server:learn:data/scopes-and-collections.adoc[server docs].
 
 == Using Collections & Scope
 
@@ -23,6 +23,15 @@ And for  a non-default scope:
 ----
 bucket.scope("marlowe_agency").collection("flights")
 ----
+
+== API Reference
+
+* To open a collection, use {sdk-api-link}reference/couchbase/bucket.html#couchbase.bucket.Bucket.collection[`Bucket.collection()`] or {sdk-api-link}reference/couchbase/scope.html#couchbase.scope.Scope.collection[`Scope.collection()`].
+Both return a {sdk-api-link}reference/couchbase/collection.html#couchbase.collection.Collection[`Collection`], which has the key-value operations.
+* To create, list, and drop scopes and collections, use the {sdk-api-link}reference/couchbase/management/collections.html#couchbase.management.collections.CollectionManager[`CollectionManager`] that {sdk-api-link}reference/couchbase/bucket.html#couchbase.bucket.Bucket.collections[`Bucket.collections()`] returns.
+For example, {sdk-api-link}reference/couchbase/management/collections.html#couchbase.management.collections.CollectionManager.get_all_scopes[`get_all_scopes()`] returns every scope in the bucket, with its collections.
+
+For sample code, see xref:howtos:provisioning-cluster-resources.adoc#collection-management[Collection Management].
 
 == Further Reading
 
