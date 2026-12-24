@@ -90,3 +90,7 @@ Each entry looks like this, with all fields populated:
 ----
 
 If a field is not present (because for example dispatch did not happen), it will not be included. 
+
+Couchbase Server has its own threshold for slow key-value operations.
+Each node logs the operations that take longer than that threshold in its `memcached.log` file.
+To change the threshold on a self-managed cluster, see xref:{version-server}@server:manage:manage-logging/manage-logging.adoc#adjust-threshold-slow-op-logging[Adjusting Threshold for Logging Slow Operations].
