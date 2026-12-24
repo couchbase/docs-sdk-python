@@ -94,6 +94,18 @@ You can combine them with `conjuncts` and `disjuncts` respectively.
 | `GeoPolygonQuery(polygon_points: Sequence[Location])` | Searches inside the polygon formed by the given location coordinates.
 |====
 
+[#match-operator]
+=== Match Operator
+
+A match query for more than one word finds documents that contain any of the words.
+To find only documents that contain all of them, set the operator to `MatchOperator.AND`.
+The words can be in any order.
+
+[source,python]
+----
+include::devguide:example$python/search_ops.py[tag=match_operator]
+----
+
 == The Search Result
 
 Once the Search query is executed successfully, the server starts sending back the resultant hits.
@@ -155,6 +167,7 @@ The `cluster.search` function provides an array of named parameters to customize
 | `consistent_with: MutationState` | Allows to be consistent with previously performed mutations.
 | `highlight_style: HighlightStyle` | Specifies highlighting rules for matched fields.
 | `highlight_fields: List[str]` | Specifies fields to highlight.
+| `include_locations: bool` | Includes the location of each match in the result.
 | `sort: List[str]` | Allows to provide custom sorting rules.
 | `facets: Map[str, SearchFacet]` | Allows to fetch facets in addition to the regular hits.
 | `fields: List[str]` | Specifies fields to be included.
@@ -203,6 +216,21 @@ The following snippet uses HTML formatting for two fields:
 ----
 include::devguide:example$python/search_ops.py[tag=highlight]
 ----
+
+[#locations]
+=== Locations
+
+To find out where each match is, set `include_locations=True`.
+Each row's `locations` then gives the field, the term, its position, and its start and end offsets in bytes.
+Highlighting returns the locations too, so use this option when you do not need the highlighted fragments.
+
+[source,python]
+----
+include::devguide:example$python/search_ops.py[tag=locations]
+----
+
+TIP: To get locations, the index must include term vectors for the field.
+If you're not getting the results you expect, check the index definition.
 
 === Sort
 
