@@ -186,4 +186,4 @@ Diagnostic methods are available to check on the xref:health-check.adoc[health o
 Logging methods are dependent upon the platform and SDK used.
 We offer xref:collecting-information-and-logging.adoc[recommendations and practical examples].
 
-// We have a xref:ref:error-codes.adoc[listing of error messages], with some pointers to what to do when you encounter them.
+For a list of errors and their causes, see xref:ref:error-codes.adoc[].
