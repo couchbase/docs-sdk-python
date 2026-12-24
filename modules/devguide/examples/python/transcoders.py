@@ -122,3 +122,21 @@ except (ValueFormatException, CouchbaseException) as ex:
 
 assert get_result.value == user
 # end::use_custom_transcoder[]
+
+
+# tag::stored_fields[]
+class Account:
+    def __init__(self, username, email, session_id):
+        self.username = username
+        self.email = email
+        self.session_id = session_id
+
+    def to_dict(self):
+        return {"username": self.username, "email": self.email}
+
+
+account = Account("jsmith", "jsmith@example.com", "a1b2c3")
+collection.upsert("account-jsmith", account.to_dict())
+
+# Stored document: {"username": "jsmith", "email": "jsmith@example.com"}
+# end::stored_fields[]
