@@ -12,7 +12,7 @@ from couchbase.options import (ClusterOptions, ClusterTimeoutOptions,
 
 # tag::connect[]
 # Update this to your cluster
-endpoint = "--your-instance--.dp.cloud.couchbase.com"
+endpoint = "cb.<your-endpoint>.cloud.couchbase.com"
 username = "username"
 password = "Password!123"
 bucket_name = "travel-sample"
