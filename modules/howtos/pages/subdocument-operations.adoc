@@ -437,3 +437,20 @@ a quote or backslash) and then encapsulating it in backticks (`pass:c[`path`]`).
 NOTE: Currently, paths cannot exceed 1024 characters, and cannot be more than 32 levels deep.
 
 include::{version-common}@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
+
+To work with an XATTR, set `xattr=True` on the operation.
+The following example stores the name of a reviewer in an XATTR named `audit`, and creates the XATTR if it does not exist:
+
+.Write an XATTR
+[source,python]
+----
+include::devguide:example$python/subdocument_ops.py[tag=xattr_write]
+----
+
+To read the XATTR, set `xattr=True` on the lookup:
+
+.Read an XATTR
+[source,python]
+----
+include::devguide:example$python/subdocument_ops.py[tag=xattr_read]
+----

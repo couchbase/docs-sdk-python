@@ -315,3 +315,14 @@ for res in result:
                'did not have the requested field.'))
         print(f'Exception={ex}')
 # end::lookup_in_all_replicas[]
+
+# tag::xattr_write[]
+collection.mutate_in('hotel_1368',
+                     [SD.upsert('audit.reviewed_by', 'jsmith', xattr=True, create_parents=True)])
+# end::xattr_write[]
+
+# tag::xattr_read[]
+result = collection.lookup_in('hotel_1368',
+                              [SD.get('audit.reviewed_by', xattr=True)])
+reviewer = result.content_as[str](0)  # 'jsmith'
+# end::xattr_read[]
