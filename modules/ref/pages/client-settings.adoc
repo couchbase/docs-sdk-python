@@ -40,6 +40,7 @@ By default the client will connect to Couchbase Server using an unencrypted conn
 If you are using the Enterprise Edition, it's possible to secure the connection using TLS.
 For connecting to Couchbase Capella -- our fully hosted cloud service -- TLS is a prerequisite.
 
+[[enable_tls]]
 Name: *Enable Secure Connections*::
 Options Class: `ClusterOptions`
 +
@@ -53,6 +54,7 @@ If TLS is enabled you must also specify the trusted certificates by providing th
 the `CertificateAuthenticator`.
 Please see the xref:howtos:managing-connections.adoc[Managing Connections] section for more details on how to set it up properly.
 
+[[tls_verify]]
 Name: *TLS Verify Mode*::
 Options Class: `ClusterOptions`
 +
@@ -64,6 +66,7 @@ Set this to `TLSVerifyMode.NONE` to disable certificate verification.
 
 NOTE: The Python 3.x SDK allowed for `ssl=no_verify` to be passed in as part of the connection string.  While this is still permitted in the 4.x SDK, the preferred method would be to pass in tls_verify=TLSVerifyMode.NONE in the `ClusterOptions`.
 
+[[trust_store_path]]
 Name: *TLS Certificate Location*::
 Options Class: `ClusterOptions`
 +
@@ -75,6 +78,7 @@ Path to a file containing a single X.509 certificate to trust as a Certificate A
 
 === I/O Options
 
+[[enable_dns_srv]]
 Name: *DNS SRV Enabled*::
 Options Class: `ClusterOptions`
 +
@@ -85,6 +89,7 @@ Default:  `True`
 Gets the bootstrap node list from a DNS SRV record.
 See the xref:howtos:managing-connections.adoc#using-dns-srv-records[Connection Management] section for more information on how to use it properly.
 
+[[ip_protocol]]
 Name: *Use IP Protocol*::
 Options Class: `ClusterOptions`
 +
@@ -95,6 +100,7 @@ Default:  `IpProtocol.Any`
 // TODO:  better description
 Set to IpProtocol.ForceIPv4 to force client to use IPv4.  Set to IpProtocol.ForceIPv6 to force client to use IPv6.
 
+[[enable_mutation_tokens]]
 Name: *Mutation Tokens Enabled*::
 Options Class: `ClusterOptions`
 +
@@ -105,6 +111,7 @@ Default:  `True`
 Mutation tokens allow enhanced durability requirements as well as advanced {sqlpp} (formerly N1QL) querying capabilities.
 Set this to `False` if you do not require these features and wish to avoid the associated overhead.
 
+[[network]]
 Name: *Network Resolution*::
 Options Class: `ClusterOptions`
 +
@@ -121,6 +128,7 @@ By default the client will use a simple matching heuristic to determine which se
 +
 If you wish to override the heuristic, you can set this value to `default` if the client is running in the same network as the server, or `external` if the client is running in a different network.
 
+[[enable_tcp_keep_alive]]
 Name: *Socket Keepalive*::
 Options Class: `ClusterOptions`
 +
@@ -130,6 +138,7 @@ Default:  `True`
 +
 If enabled, the client periodically sends a TCP keepalive to the server to prevent firewalls and other network equipment from dropping idle TCP connections.
 
+[[tcp_keep_alive_interval]]
 Name: *Socket Keepalive Interval*::
 Options Class: `ClusterOptions`
 +
@@ -140,6 +149,7 @@ Default:  `None`
 NOTE: This setting only propagates to the OS on Linux when the epoll transport is used.
 On all other platforms, the OS-configured time is used (and you need to tune it there if you want to override the default interval).
 
+[[max_http_connections]]
 Name: *Max HTTP Endpoints per Service per Node*::
 Options Class: `ClusterOptions`
 +
@@ -151,6 +161,7 @@ Each service (except the Key/Value service) has a separate dynamically sized poo
 This setting puts an upper bound on the number of HTTP connections in each pool.
 
 // TODO:  Python SDK:  move to ClusterOptions?
+[[idle_http_connection_timeout]]
 Name: *Idle HTTP Connection Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -161,6 +172,7 @@ Default:  `None`
 The length of time an HTTP connection may remain idle before it is closed and removed from the pool.
 Durations longer than 50 seconds are not recommended, since some services have a 1 minute server side idle timeout.
 
+[[config_poll_interval]]
 Name: *Config Poll Interval*::
 Options Class: `ClusterOptions`
 +
@@ -170,6 +182,7 @@ Default:  `None`
 +
 The interval at which the client fetches cluster topology information in order to proactively detect changes.
 
+[[config_poll_floor]]
 Name: *Config Poll Floor*::
 Options Class: `ClusterOptions`
 +
@@ -198,6 +211,7 @@ options = ClusterOptions(PasswordAuthenticator('username', 'password'), timeout_
 cluster = Cluster.connect('couchbase://host', options)
 ----
 
+[[bootstrap_timeout]]
 Name: *Bootstrap Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -207,6 +221,7 @@ Default:  `None`
 +
 Bootstrap timeout.
 
+[[connect_timeout]]
 Name: *Connect Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -218,6 +233,7 @@ The connect timeout is used when a Bucket is opened and if not overridden by a c
 If you feel the urge to change this value to something higher, there is a good chance that your network is not properly set up.
 Connecting to the server should in practice not take longer than a second on a reasonably fast network.
 
+[[resolve_timeout]]
 Name: *Resolve Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -227,6 +243,7 @@ Default:  `None`
 +
 Resolve timeout.
 
+[[kv_timeout]]
 Name: *Key-Value Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -237,6 +254,7 @@ Default:  `None`
 The Key/Value default timeout is used on operations which are performed on a specific key if not overridden by a custom timeout.
 This includes all commands like get(), get_from_replica() and all mutation commands, but does not include operations that are performed with enhanced durability requirements.
 
+[[kv_durable_timeout]]
 Name: *Key-Value Durable Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -250,6 +268,7 @@ Key/Value operations with enhanced durability requirements may take longer to co
 +
 WARNING: The `kv_durable_timeout` property is not part of the stable API and may change or be removed at any time.
 
+[[views_timeout]]
 Name: *View Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -261,6 +280,7 @@ The View timeout is used on view operations if not overridden by a custom timeou
 Note that it is set to such a high timeout compared to key/value since it can affect hundreds or thousands of rows.
 Also, if there is a node failure during the request the internal cluster timeout is set to 60 seconds.
 
+[[query_timeout]]
 Name: *Query Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -271,6 +291,7 @@ Default:  `None`
 The Query timeout is used on all {sqlpp} query operations if not overridden by a custom timeout.
 Note that it is set to such a high timeout compared to key/value since it can affect hundreds or thousands of rows.
 
+[[analytics_timeout]]
 Name: *Analytics Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -281,6 +302,7 @@ Default:  `None`
 The Analytics timeout is used on all Analytics query operations if not overridden by a custom timeout.
 Note that it is set to such a high timeout compared to key/value since it can affect hundreds or thousands of rows.
 
+[[search_timeout]]
 Name: *Search Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -291,6 +313,7 @@ Default:  `None`
 The Search timeout is used on all FTS operations if not overridden by a custom timeout.
 Note that it is set to such a high timeout compared to key/value since it can affect hundreds or thousands of rows.
 
+[[management_timeout]]
 Name: *Management Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -301,6 +324,7 @@ Default:  `None`
 The management timeout is used on all cluster management APIs (BucketManager, UserManager, CollectionManager, QueryIndexManager, etc.) if not overridden by a custom timeout.
 The default is quite high because some operations (such as flushing a bucket, for example) might take a long time.
 
+[[dns_srv_timeout]]
 Name: *DNS SRV Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -312,6 +336,7 @@ Default:  `None`
 DNS SRV timeout.
 
 // TODO:  Python SDK - move to ClusterOptions?
+[[config_idle_redial_timeout]]
 Name: *Config Idle Redial Timeout*::
 Options Class: `ClusterTimeoutOptions`
 +
@@ -324,6 +349,7 @@ Config Idle Redial Timeout.
 
 === Compression Options
 
+[[enable_compression]]
 Name: *Enabling Compression*::
 Options Class: `ClusterOptions`
 +
@@ -349,6 +375,7 @@ options = ClusterOptions(PasswordAuthenticator('username', 'password'), tracing_
 cluster = Cluster.connect('couchbase://host', options)
 ----
 
+[[enable_tracing]]
 Name: *Tracing Enabled*::
 Options Class: `ClusterOptions`
 +
@@ -359,6 +386,7 @@ Default:  `True`
 // TODO:  better description
 Set this to `False` if you do not require tracing.
 
+[[enable_metrics]]
 Name: *Tracing Enabled*::
 Options Class: `ClusterOptions`
 +
@@ -369,6 +397,7 @@ Default:  `True`
 // TODO:  better description
 Set this to `False` if you do not require metrics.
 
+[[tracing_threshold_kv]]
 Name: *Key-Value Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -378,6 +407,7 @@ Default:  `None`
 +
 Key-Value Threshold.
 
+[[tracing_threshold_view]]
 Name: *View Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -387,6 +417,7 @@ Default:  `None`
 +
 View Threshold.
 
+[[tracing_threshold_query]]
 Name: *Query Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -396,6 +427,7 @@ Default:  `None`
 +
 Query Threshold.
 
+[[tracing_threshold_search]]
 Name: *Search Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -405,6 +437,7 @@ Default:  `None`
 +
 Search reshold.
 
+[[tracing_threshold_analytics]]
 Name: *Analytics Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -414,6 +447,7 @@ Default:  `None`
 +
 Analytics Threshold.
 
+[[tracing_threshold_eventing]]
 Name: *Eventing Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -423,6 +457,7 @@ Default:  `None`
 +
 Eventing Threshold.
 
+[[tracing_threshold_management]]
 Name: *Management Threshold*::
 Options Class: `ClusterTracingOptions`
 +
@@ -432,6 +467,7 @@ Default:  `None`
 +
 Management Threshold.
 
+[[tracing_threshold_queue_size]]
 Name: *Tracing Queue Size*::
 Options Class: `ClusterTracingOptions`
 +
@@ -441,6 +477,7 @@ Default:  `None`
 +
 Tracing Queue Size.
 
+[[tracing_threshold_queue_flush_interval]]
 Name: *Tracing Queue Flush Interval*::
 Options Class: `ClusterTracingOptions`
 +
@@ -450,6 +487,7 @@ Default:  `None`
 +
 Tracing Queue Flush Interval.
 
+[[orphan_reporting_options.sample_size]]
 Name: *Orphaned Queue Size*::
 Options Class: `ClusterOrphanReportingOptions`
 +
@@ -459,6 +497,7 @@ Default:  `None`
 +
 Orphaned Queue Size.
 
+[[orphan_reporting_options.emit_interval]]
 Name: *Orphaned Queue Flush Interval*::
 Options Class: `ClusterOrphanReportingOptions`
 +
@@ -468,6 +507,7 @@ Default:  `None`
 +
 Orphaned Queue Flush Interval.
 
+[[metrics_options.emit_interval]]
 Name: *Logging Meter Emit Interval*::
 Options Class: `ClusterMetricsOptions`
 +
@@ -491,6 +531,7 @@ options = ClusterOptions(PasswordAuthenticator('username', 'password'), transact
 cluster = Cluster.connect('couchbase://host', options)
 ----
 
+[[transaction_config.durability]]
 Name: *Transaction Durability Level*::
 Options Class: `TransactionConfig`
 +
@@ -500,6 +541,7 @@ Default:  `None`
 +
 Transaction Durability Level.
 
+[[transaction_config.cleanup_window]]
 Name: *Transaction Cleanup Window*::
 Options Class: `TransactionConfig`
 +
@@ -509,6 +551,7 @@ Default:  `None`
 +
 Transaction Cleanup Window.
 
+[[transaction_config.timeout]]
 Name: *Transaction Timeout*::
 Options Class: `TransactionConfig`
 +
@@ -521,6 +564,7 @@ The maximum time a transaction may run, across all its attempts, before it expir
 `expiration_time` is deprecated in favor of `timeout`.
 `kv_timeout` is deprecated and has no effect; transactions use the cluster's `kv_durable_timeout`.
 
+[[transaction_config.cleanup_lost_attempts]]
 Name: *Transaction Cleanup Lost Attempts*::
 Options Class: `TransactionConfig`
 +
@@ -530,6 +574,7 @@ Default:  `None`
 +
 Transaction Cleanup Lost Attempts.
 
+[[transaction_config.cleanup_client_attempts]]
 Name: *Transaction Cleanup Client Attempts*::
 Options Class: `TransactionConfig`
 +
@@ -539,6 +584,7 @@ Default:  `None`
 +
 Transaction Cleanup Client Attempts.
 
+[[transaction_config.metadata_collection]]
 Name: *Transaction Metadata Collection*::
 Options Class: `TransactionConfig`
 +
@@ -548,6 +594,7 @@ Default:  `None`
 +
 Transaction Custom Metadata Collection.
 
+[[transaction_config.scan_consistency]]
 Name: *Transaction Query Scan Consistency*::
 Options Class: `TransactionConfig`
 +
@@ -559,6 +606,7 @@ Transaction Query Scan Consistency.
 
 === General Options
 
+[[enable_unordered_execution]]
 Name: *Unordered Execution*::
 Options Class: `ClusterOptions`
 +
@@ -573,6 +621,7 @@ This is set to `True` by default.
 // Server will handle any operations that are not safe to be executed out of order, and setting this to `false` is unlikely to ever be necessary.
 Note, changing the setting will only affect Server versions 7.0 onwards.
 
+[[serializer]]
 Name: *JSON Serializer*::
 Options Class: `ClusterOptions`
 +
@@ -582,6 +631,7 @@ Default:  `None`
 +
 The JSON serializer handles the conversion between JSON and Python objects.
 
+[[transcoder]]
 Name: *Transcoder*::
 Options Class: `ClusterOptions`
 +
