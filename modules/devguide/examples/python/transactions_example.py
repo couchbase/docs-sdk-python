@@ -11,7 +11,8 @@ from couchbase.exceptions import (DocumentNotFoundException,
                                   TransactionFailed)
 from couchbase.n1ql import QueryProfile
 from couchbase.options import (ClusterOptions, ClusterTimeoutOptions,
-                               TransactionConfig, TransactionQueryOptions)
+                               TransactionConfig, TransactionOptions,
+                               TransactionQueryOptions)
 
 if TYPE_CHECKING:
     from couchbase.transactions import AttemptContext
@@ -190,6 +191,12 @@ def create_simple(cluster, collection):
 
     cluster.transactions.run(txn_logic)
     # end::create-simple[]
+
+    # tag::config-per-transaction[]
+    opts = TransactionOptions(durability=ServerDurability(DurabilityLevel.PERSIST_TO_MAJORITY))
+
+    cluster.transactions.run(txn_logic, opts)
+    # end::config-per-transaction[]
 
 
 def replace(cluster, collection, key):
