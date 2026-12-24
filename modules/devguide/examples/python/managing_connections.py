@@ -66,8 +66,14 @@ class ManagingConnections(object):
       # dns srv is enabled by default in the C++ core
       #tag::dnssrv[]
       auth = PasswordAuthenticator("Administrator", "password")
-      opts = ClusterOptions(auth, enable_dns_srv=True)
+      cluster = Cluster.connect("couchbases://example.com", ClusterOptions(auth))
       #end::dnssrv[]
+
+      print("dnssrv-off")
+      #tag::dnssrv-off[]
+      auth = PasswordAuthenticator("Administrator", "password")
+      cluster = Cluster.connect("couchbases://example.com", ClusterOptions(auth, enable_dns_srv=False))
+      #end::dnssrv-off[]
 
 example = ManagingConnections()
 example.test_simpleconnect()

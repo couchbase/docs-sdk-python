@@ -351,35 +351,18 @@ include::{version-common}@sdk:shared:partial$dnssrv-pars.adoc[tag=dnssrv-rev]
 DNS SRV bootstrapping is enabled by default in the {name-sdk}.
 In order to make the SDK use the SRV records, you need to pass in the hostname from your records (here `example.com`):
 
-////
-TODO: verify
-include::{version-common}@sdk:shared:partial$dnssrv-pars.adoc[tag=dnssrv]
-
-DNS SRV bootstrapping is available in the Python SDK from version 2.5.
-In order to make the SDK actually use the SRV records, you need to enable DNS SRV on the environment and pass in the host name from your records (here `example.com`):
-
 [source,python]
 ----
 include::devguide:example$python/managing_connections.py[tag=dnssrv,indent=0]
 ----
 
-If the DNS SRV records could not be loaded properly you'll get the exception logged and the given host name will be used as a A record lookup.
+If you do not use DNS SRV records, you can turn off the lookup.
+This also stops the SDK logging a message when it finds no records:
 
+[source,python]
 ----
-WARNING: DNS SRV lookup failed, proceeding with normal bootstrap.
-pythonx.naming.NameNotFoundException: DNS name not found [response code 3];
-   remaining name '_couchbase._tcp.example.com'
-	at com.sun.jndi.dns.DnsClient.checkResponseCode(DnsClient.python:651)
-	at com.sun.jndi.dns.DnsClient.isMatchResponse(DnsClient.python:569)
+include::devguide:example$python/managing_connections.py[tag=dnssrv-off,indent=0]
 ----
-
-Also, if you pass in more than one node, DNS SRV bootstrap will not be initiated:
-
-----
-INFO: DNS SRV enabled, but less or more than one seed node given.
-Proceeding with normal bootstrap.
-----
-////
 
 
 
