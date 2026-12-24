@@ -4,23 +4,13 @@ from couchbase.cluster import Cluster
 from couchbase.auth import PasswordAuthenticator
 from couchbase.exceptions import (
     BucketAlreadyExistsException,
-    BucketDoesNotExistException)
+    BucketDoesNotExistException,
+    BucketNotFoundException)
 from couchbase.management.buckets import (
     BucketSettings,
     ConflictResolutionType,
     CreateBucketSettings,
     BucketType)
-
-
-def retry(func, *args, back_off=0.5, limit=5, **kwargs):
-    for i in range(limit):
-        try:
-            return func(*args, **kwargs)
-        except Exception:
-            print(f"Retry in {(i + 1) * back_off} seconds...")
-            time.sleep((i + 1) * back_off)
-
-    raise Exception(f"Unable to successfully receive result from {func}")
 
 
 # tag::create_bucket_mgr[]
@@ -51,9 +41,16 @@ except BucketAlreadyExistsException:
     print("hello bucket previously created.")
 # end::create_bucket[]
 
-# Creating a bucket can take some time depending on what
-# the cluster is doing, good to use retries
-bucket = retry(bucket_manager.get_bucket, "hello")
+# tag::wait_for_bucket[]
+for attempt in range(1, 11):
+    try:
+        bucket = cluster.bucket("hello")
+        break
+    except BucketNotFoundException:
+        if attempt == 10:
+            raise
+        time.sleep(0.2 * attempt)
+# end::wait_for_bucket[]
 
 # tag::get_and_update_bucket[]
 bucket = bucket_manager.get_bucket("hello")

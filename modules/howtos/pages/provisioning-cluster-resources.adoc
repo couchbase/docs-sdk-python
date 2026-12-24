@@ -80,6 +80,15 @@ The following example creates a "hello" bucket:
 include::devguide:example$python/provisioning_resources_buckets.py[tag=create_bucket]
 ----
 
+include::{version-common}@sdk:shared:partial$flush-info-pars.adoc[tag=after-creation]
+
+`cluster.bucket()` raises `BucketNotFoundException` until the bucket is available, so retry it:
+
+[source,python]
+----
+include::devguide:example$python/provisioning_resources_buckets.py[tag=wait_for_bucket]
+----
+
 We can now get this bucket and update it to enable Flush:
 
 [source,python]
