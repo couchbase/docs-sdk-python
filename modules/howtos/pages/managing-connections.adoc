@@ -60,6 +60,22 @@ That is, the call to `cluster.bucket` or `Cluster.connect` will complete instant
 
 include::{version-common}@sdk:shared:partial$managing-connections.adoc[tag=bootstrap-completion]
 
+To connect to the services your application uses before you send requests, call `wait_until_ready` with the service types in https://docs.couchbase.com/sdk-api/couchbase-python-client/reference/common/options.html#couchbase.options.WaitUntilReadyOptions[`WaitUntilReadyOptions`].
+The call pings those services, and returns when the cluster is ready.
+By default, it pings all services.
+
+[source,python]
+----
+from datetime import timedelta
+
+from couchbase.diagnostics import ServiceType
+from couchbase.options import WaitUntilReadyOptions
+
+cluster.wait_until_ready(
+    timedelta(seconds=10),
+    WaitUntilReadyOptions(service_types=[ServiceType.KeyValue, ServiceType.Query]))
+----
+
 
 Other timeout issues may occur when using the SDK located geographically separately from the Couchbase Server cluster -- 
 this is xref:project-docs:compatibility.adoc#network-requirements[not recommended in production deployments], but often occurs during development.
