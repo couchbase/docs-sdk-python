@@ -451,28 +451,27 @@ Default:  `None`
 Tracing Queue Flush Interval.
 
 Name: *Orphaned Queue Size*::
-Options Class: `ClusterTracingOptions`
+Options Class: `ClusterOrphanReportingOptions`
 +
-Parameter: `tracing_orphaned_queue_size: Optional[int]`
+Parameter: `sample_size: Optional[int]`
 +
 Default:  `None`
 +
 Orphaned Queue Size.
 
 Name: *Orphaned Queue Flush Interval*::
-Options Class: `ClusterTracingOptions`
+Options Class: `ClusterOrphanReportingOptions`
 +
-Parameter: `tracing_orphaned_queue_flush_interval: Optional[timedelta]`
+Parameter: `emit_interval: Optional[timedelta]`
 +
 Default:  `None`
 +
 Orphaned Queue Flush Interval.
 
-// TODO:  Python SDK - move to ClusterTracingOptions?
 Name: *Logging Meter Emit Interval*::
-Options Class: `ClusterOptions`
+Options Class: `ClusterMetricsOptions`
 +
-Parameter: `logging_meter_emit_interval: Optional[timedelta]`
+Parameter: `emit_interval: Optional[timedelta]`
 +
 Default:  `timedelta(minutes=10)`
 +
