@@ -462,11 +462,13 @@ def rollback_cause(cluster, collection):
         cluster.transactions.run(txn_logic)
     except TransactionCommitAmbiguous:
         # This exception can only be thrown at the commit point, after the
-        # BalanceInsufficient logic has been passed, so there is no need to
-        # check the cause property here.
+        # balance check has been passed, so there is no need to
+        # check the inner_cause property here.
         pass
-    except InsufficientBalanceException as e:
-        raise InsufficientBalanceException("user had Insufficient balance", e)
+    except TransactionFailed as ex:
+        if isinstance(ex.inner_cause, InsufficientBalanceException):
+            raise InsufficientBalanceException("user had insufficient balance") from ex
+        raise
     # end::rollback_cause[]
 
 
