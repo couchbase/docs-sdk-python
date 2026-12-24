@@ -213,8 +213,18 @@ For example, to insert `"cruel"` as the second element in the array `["Hello", "
 include::devguide:example$python/subdocument_ops.py[tag=array_insert]
 ----
 
-Note that the array must already exist and that the index must be valid (i.e.
-it must not point to an element which is out of bounds).
+Note that the array must already exist, and that the index must be from 0 to the length of the array.
+
+== Operations on Array Elements
+
+include::{version-common}@sdk:shared:partial$subdoc-array-elements.adoc[]
+
+For example, to replace the first element of an array:
+
+[source,python]
+----
+include::devguide:example$python/subdocument_ops.py[tag=array_replace]
+----
 
 == Counters and Numeric Fields
 

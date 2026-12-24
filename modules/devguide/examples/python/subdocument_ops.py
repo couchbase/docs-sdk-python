@@ -218,6 +218,10 @@ except PathNotFoundException:
 collection.mutate_in('array', [SD.array_append('', ['another', 'array'])])
 collection.mutate_in('array', [SD.array_insert('[3][2]', '!')])
 
+# tag::array_replace[]
+collection.mutate_in('hotel_1368', [SD.replace('public_likes[0]', 'Mike Rutherford')])
+# end::array_replace[]
+
 
 # tag::counter1[]
 result = collection.mutate_in('hotel_1368', (SD.increment('logins', 1),))
