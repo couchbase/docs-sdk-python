@@ -32,36 +32,45 @@ In order to use Sub-Document operations you need to specify a _path_ indicating 
 The _path_ follows <<path-syntax,{sqlpp} syntax>>.
 Considering the document:
 
-.customer123.json
+.hotel_1368.json
 [source,json]
 ----
 {
-  "name": "Douglas Reynholm",
-  "email": "douglas@reynholmindustries.com",
-  "addresses": {
-    "billing": {
-      "line1": "123 Any Street",
-      "line2": "Anytown",
-      "country": "United Kingdom"
-    },
-    "delivery": {
-      "line1": "123 Any Street",
-      "line2": "Anytown",
-      "country": "United Kingdom"
-    }
+  "title": "Ayr (Scotland)",
+  "name": "Enterkine House Hotel",
+  "address": "by Annbank. Ayrshire",
+  "directions": "5 miles off A77, follow B742 to Mossblown then Annbank",
+  "phone": "+44 1292 520580",
+  "tollfree": null,
+  "email": null,
+  "fax": null,
+  "url": "http://www.enterkine.com",
+  "checkin": "2.00pm",
+  "checkout": "11am",
+  "price": "from £100",
+  "geo": {
+    "lat": 55.48034590743372,
+    "lon": -4.51612114906311,
+    "accuracy": "ROOFTOP"
   },
-  "purchases": {
-    "complete": [
-      339, 976, 442, 666
-    ],
-    "abandoned": [
-      157, 42, 999
-    ]
-  }
+  "type": "hotel",
+  "id": 1368,
+  "country": "United Kingdom",
+  "city": "South Ayrshire",
+  "state": null,
+  "reviews": [],
+  "public_likes": ["Georgette Rutherford V", "Ms. Devante Bruen", "Anderson Schmidt", "Mr. Kareem Harvey", "Tessie Shields", "Floyd Bradtke III", "Maurice McDermott", "Michel Franecki", "Laila Ernser"],
+  "vacancy": true,
+  "description": "four star country house hotel situated in 350 acres of woodland estate yet only 10 mins from Prestwick ,Ayr and Troon. Award winning food by Paul Moffat and team",
+  "alias": null,
+  "pets_ok": false,
+  "free_breakfast": true,
+  "free_internet": false,
+  "free_parking": false
 }
 ----
 
-The paths `name`, `addresses.billing.country` and `purchases.complete[0]` are all valid paths.
+The paths `name`, `geo.lat` and `public_likes[0]` are all valid paths.
 
 == Retrieving
 
@@ -204,8 +213,18 @@ For example, to insert `"cruel"` as the second element in the array `["Hello", "
 include::devguide:example$python/subdocument_ops.py[tag=array_insert]
 ----
 
-Note that the array must already exist and that the index must be valid (i.e.
-it must not point to an element which is out of bounds).
+Note that the array must already exist, and that the index must be from 0 to the length of the array.
+
+== Operations on Array Elements
+
+include::{version-common}@sdk:shared:partial$subdoc-array-elements.adoc[]
+
+For example, to replace the first element of an array:
+
+[source,python]
+----
+include::devguide:example$python/subdocument_ops.py[tag=array_replace]
+----
 
 == Counters and Numeric Fields
 
@@ -226,7 +245,7 @@ include::devguide:example$python/subdocument_ops.py[tag=counter2]
 ----
 
 The existing value for counter operations must be within range of a 64 bit signed integer.
-If the value does not exist, the operation will create it (and its parents, if _create_path_ is enabled).
+If the value does not exist, the operation will create it (and its parents, if _create_parents_ is enabled).
 
 Note that there are several differences as compared to the full-document counter operations:
 
@@ -277,7 +296,7 @@ Attempting to perform such an operation would result in a Path Not Found error.
 
 By default the automatic creation of parents is disabled, as a simple typo in application code can result in a rather confusing document structure.
 Sometimes it is necessary to have the server create the hierarchy however.
-In this case, the _create_path_ option may be used.
+In this case, the _create_parents_ option may be used.
 
 [source,python]
 ----
@@ -428,3 +447,20 @@ a quote or backslash) and then encapsulating it in backticks (`pass:c[`path`]`).
 NOTE: Currently, paths cannot exceed 1024 characters, and cannot be more than 32 levels deep.
 
 include::{version-common}@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
+
+To work with an XATTR, set `xattr=True` on the operation.
+The following example stores the name of a reviewer in an XATTR named `audit`, and creates the XATTR if it does not exist:
+
+.Write an XATTR
+[source,python]
+----
+include::devguide:example$python/subdocument_ops.py[tag=xattr_write]
+----
+
+To read the XATTR, set `xattr=True` on the lookup:
+
+.Read an XATTR
+[source,python]
+----
+include::devguide:example$python/subdocument_ops.py[tag=xattr_read]
+----

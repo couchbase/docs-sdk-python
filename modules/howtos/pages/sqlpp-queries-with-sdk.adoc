@@ -162,6 +162,7 @@ The query service provides an array of options to customize your query. The foll
 | `scan_cap (int)` | Specifies a maximum cap on the query scan size.
 | `scan_consistency (QueryScanConsistency)` | Sets a different scan consistency for this query.
 | `query_context` | Allows to set target bucket and/or scope.
+| `timeout (timedelta)` | Sets how long the SDK waits for this query. The default is the `query_timeout` client setting.
 |====
 
 
@@ -212,6 +213,21 @@ The query engine will ensure that actually no data is mutated when parsing and p
 ----
 include::devguide:example$python/n1ql_ops.py[tag=read_only]
 ----
+
+=== Timeout
+
+Use the `timeout` option to set how long the SDK waits for a query.
+If you don't set it, the SDK uses the xref:ref:client-settings.adoc#timeout-options[Query Timeout] client setting, which is 75 seconds by default.
+
+[source,python]
+----
+include::devguide:example$python/n1ql_ops.py[tag=timeout]
+----
+
+When the time runs out, the SDK raises a timeout exception.
+If the query is marked as readonly, this is an `UnAmbiguousTimeoutException`, and no data was changed.
+For any other query it can be an `AmbiguousTimeoutException`, which means the statement might have changed data.
+Check the data before you run the statement again.
 
 ////
 TODO:  can provide once transcoders/serializers are available w/in SDK

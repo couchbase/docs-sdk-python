@@ -60,6 +60,22 @@ That is, the call to `cluster.bucket` or `Cluster.connect` will complete instant
 
 include::{version-common}@sdk:shared:partial$managing-connections.adoc[tag=bootstrap-completion]
 
+To connect to the services your application uses before you send requests, call `wait_until_ready` with the service types in https://docs.couchbase.com/sdk-api/couchbase-python-client/reference/common/options.html#couchbase.options.WaitUntilReadyOptions[`WaitUntilReadyOptions`].
+The call pings those services, and returns when the cluster is ready.
+By default, it pings all services.
+
+[source,python]
+----
+from datetime import timedelta
+
+from couchbase.diagnostics import ServiceType
+from couchbase.options import WaitUntilReadyOptions
+
+cluster.wait_until_ready(
+    timedelta(seconds=10),
+    WaitUntilReadyOptions(service_types=[ServiceType.KeyValue, ServiceType.Query]))
+----
+
 
 Other timeout issues may occur when using the SDK located geographically separately from the Couchbase Server cluster -- 
 this is xref:project-docs:compatibility.adoc#network-requirements[not recommended in production deployments], but often occurs during development.
@@ -335,35 +351,18 @@ include::{version-common}@sdk:shared:partial$dnssrv-pars.adoc[tag=dnssrv-rev]
 DNS SRV bootstrapping is enabled by default in the {name-sdk}.
 In order to make the SDK use the SRV records, you need to pass in the hostname from your records (here `example.com`):
 
-////
-TODO: verify
-include::{version-common}@sdk:shared:partial$dnssrv-pars.adoc[tag=dnssrv]
-
-DNS SRV bootstrapping is available in the Python SDK from version 2.5.
-In order to make the SDK actually use the SRV records, you need to enable DNS SRV on the environment and pass in the host name from your records (here `example.com`):
-
 [source,python]
 ----
 include::devguide:example$python/managing_connections.py[tag=dnssrv,indent=0]
 ----
 
-If the DNS SRV records could not be loaded properly you'll get the exception logged and the given host name will be used as a A record lookup.
+If you do not use DNS SRV records, you can turn off the lookup.
+This also stops the SDK logging a message when it finds no records:
 
+[source,python]
 ----
-WARNING: DNS SRV lookup failed, proceeding with normal bootstrap.
-pythonx.naming.NameNotFoundException: DNS name not found [response code 3];
-   remaining name '_couchbase._tcp.example.com'
-	at com.sun.jndi.dns.DnsClient.checkResponseCode(DnsClient.python:651)
-	at com.sun.jndi.dns.DnsClient.isMatchResponse(DnsClient.python:569)
+include::devguide:example$python/managing_connections.py[tag=dnssrv-off,indent=0]
 ----
-
-Also, if you pass in more than one node, DNS SRV bootstrap will not be initiated:
-
-----
-INFO: DNS SRV enabled, but less or more than one seed node given.
-Proceeding with normal bootstrap.
-----
-////
 
 
 

@@ -23,39 +23,58 @@ bucket = cluster.bucket('travel-sample')
 collection = bucket.default_collection()
 
 json_doc = {
-    'name': 'Douglas Reynholm',
-    'email': 'douglas@reynholmindustries.com',
-    'addresses': {
-        'billing': {
-            'line1': '123 Any Street',
-            'line2': 'Anytown',
-            'country': 'United Kingdom'
-        },
-        'delivery': {
-            'line1': '123 Any Street',
-            'line2': 'Anytown',
-            'country': 'United Kingdom'
-        }
+    'title': 'Ayr (Scotland)',
+    'name': 'Enterkine House Hotel',
+    'address': 'by Annbank. Ayrshire',
+    'directions': '5 miles off A77, follow B742 to Mossblown then Annbank',
+    'phone': '+44 1292 520580',
+    'tollfree': None,
+    'email': None,
+    'fax': None,
+    'url': 'http://www.enterkine.com',
+    'checkin': '2.00pm',
+    'checkout': '11am',
+    'price': 'from £100',
+    'geo': {
+        'lat': 55.48034590743372,
+        'lon': -4.51612114906311,
+        'accuracy': 'ROOFTOP',
     },
-    'purchases': {
-        'complete': [
-            339, 976, 442, 666
-        ],
-        'abandoned': [
-            157, 42, 999
-        ]
-    }
+    'type': 'hotel',
+    'id': 1368,
+    'country': 'United Kingdom',
+    'city': 'South Ayrshire',
+    'state': None,
+    'reviews': [],
+    'public_likes': [
+        'Georgette Rutherford V',
+        'Ms. Devante Bruen',
+        'Anderson Schmidt',
+        'Mr. Kareem Harvey',
+        'Tessie Shields',
+        'Floyd Bradtke III',
+        'Maurice McDermott',
+        'Michel Franecki',
+        'Laila Ernser',
+    ],
+    'vacancy': True,
+    'description': 'four star country house hotel situated in 350 acres of woodland estate yet only 10 mins from Prestwick ,Ayr and Troon. Award winning food by Paul Moffat and team',
+    'alias': None,
+    'pets_ok': False,
+    'free_breakfast': True,
+    'free_internet': False,
+    'free_parking': False,
 }
 
 try:
-    collection.insert('customer123', json_doc)
+    collection.insert('hotel_1368', json_doc)
 except DocumentExistsException:
-    collection.remove('customer123')
-    collection.insert('customer123', json_doc)
+    collection.remove('hotel_1368')
+    collection.insert('hotel_1368', json_doc)
 
 # tag::lookup_in[]
-result = collection.lookup_in('customer123',
-                              [SD.get('addresses.delivery.country')])
+result = collection.lookup_in('hotel_1368',
+                              [SD.get('country')])
 country = result.content_as[str](0)  # 'United Kingdom'
 # end::lookup_in[]
 print(country)
@@ -63,7 +82,7 @@ print(country)
 # fixed in v. 3.1.0; prior to 3.1. result.exists(index)
 #   would throw an exception if the path did not exist
 # tag::lookup_in_exists[]
-result = collection.lookup_in('customer123', [SD.exists('purchases.pending[-1]')])
+result = collection.lookup_in('hotel_1368', [SD.exists('geo.does_not_exist')])
 print(f'Path exists: {result.exists(0)}.')
 # Path exists:  False.
 # end::lookup_in_exists[]
@@ -78,8 +97,8 @@ except PathNotFoundException:
     print('Path does not exist')
 
 # tag::lookup_in_multi[]
-result = collection.lookup_in('customer123',[SD.get('addresses.delivery.country'),
-                                             SD.exists('purchases.complete[-1]')])
+result = collection.lookup_in('hotel_1368',[SD.get('country'),
+                                            SD.exists('public_likes[-1]')])
 
 print('{0}'.format(result.content_as[str](0)))
 print('Path exists: {}.'.format(result.exists(1)))
@@ -87,34 +106,34 @@ print('Path exists: {}.'.format(result.exists(1)))
 # end::lookup_in_multi[]
 
 # tag::mutate_in_upsert[]
-collection.mutate_in('customer123', [SD.upsert('fax', '311-555-0151')])
+collection.mutate_in('hotel_1368', [SD.upsert('fax', '311-555-0151')])
 # end::mutate_in_upsert[]
 
 # tag::mutate_in_insert[]
-collection.mutate_in('customer123', [SD.insert('purchases.pending', [42, True, 'None'])])
+collection.mutate_in('hotel_1368', [SD.insert('alt_email', 'hotel1368-alt@example.com')])
 
 try:
-    collection.mutate_in('customer123', [SD.insert('purchases.complete',[42, True, 'None'])])
+    collection.mutate_in('hotel_1368', [SD.insert('email', 'hotel1368@example.com')])
 except PathExistsException:
     print('Path exists, cannot use insert.')
 # end::mutate_in_insert[]
 
 # tag::combine_dict[]
-collection.mutate_in('customer123',(SD.remove('addresses.billing'),
-                                    SD.replace('email','dougr96@hotmail.com')))
+collection.mutate_in('hotel_1368',(SD.remove('fax'),
+                                   SD.replace('email','hotel1368@example.com')))
 # end::combine_dict[]
 
 # NOTE:  the mutate_in() operation expects a tuple or list
 # tag::array_append[]
-collection.mutate_in('customer123', (SD.array_append('purchases.complete', 777),))
+collection.mutate_in('hotel_1368', (SD.array_append('public_likes', 'Mike Rutherford'),))
 
-# purchases.complete is now [339, 976, 442, 666, 777]
+# public_likes is now ['Georgette Rutherford V', ..., 'Laila Ernser', 'Mike Rutherford']
 # end::array_append[]
 
 # tag::array_prepend[]
-collection.mutate_in('customer123', [SD.array_prepend('purchases.abandoned', 18)])
+collection.mutate_in('hotel_1368', [SD.array_prepend('public_likes', 'John Smith')])
 
-# purchases.abandoned is now [18, 157, 42, 999]
+# public_likes is now ['John Smith', 'Georgette Rutherford V', ...]
 # end::array_prepend[]
 
 # tag::create_array[]
@@ -154,13 +173,13 @@ collection.mutate_in('some_doc', [SD.array_prepend('some.array',
 
 # tag::array_addunique[]
 try:
-    collection.mutate_in('customer123', [SD.array_addunique('purchases.complete', 95)])
+    collection.mutate_in('hotel_1368', [SD.array_addunique('public_likes', 'Terry Smith')])
     print('Success!')
 except PathExistsException:
     print('Path already exists.')
 
 try:
-    collection.mutate_in('customer123', [SD.array_addunique('purchases.complete', 95)])
+    collection.mutate_in('hotel_1368', [SD.array_addunique('public_likes', 'Terry Smith')])
     print('Success!')
 except PathExistsException:
     print('Path already exists.')
@@ -168,18 +187,18 @@ except PathExistsException:
 
 # cannot add JSON obj w/ array_addunique
 try:
-    collection.mutate_in('customer123', [SD.array_addunique('purchases.complete',
-                                                            {'new': 'object'})])
+    collection.mutate_in('hotel_1368', [SD.array_addunique('public_likes',
+                                                           {'new': 'object'})])
 except SubdocCantInsertValueException:
     print('Cannot add JSON value w/ array_addunique.')
 
 
 # cannot add JSON obj w/ array_addunique
-collection.mutate_in('customer123', [SD.upsert('purchases.cancelled',
-                                               [{'Date': 'Some date'}])])
+collection.mutate_in('hotel_1368', [SD.upsert('reviews',
+                                              [{'Date': 'Some date'}])])
 
 try:
-    collection.mutate_in('customer123', [SD.array_addunique('purchases.cancelled', 89)])
+    collection.mutate_in('hotel_1368', [SD.array_addunique('reviews', 89)])
 except SubdocPathMismatchException:
     print('Cannot use array_addunique if array contains JSON objs.')
 
@@ -199,10 +218,14 @@ except PathNotFoundException:
 collection.mutate_in('array', [SD.array_append('', ['another', 'array'])])
 collection.mutate_in('array', [SD.array_insert('[3][2]', '!')])
 
+# tag::array_replace[]
+collection.mutate_in('hotel_1368', [SD.replace('public_likes[0]', 'Mike Rutherford')])
+# end::array_replace[]
+
 
 # tag::counter1[]
-result = collection.mutate_in('customer123', (SD.increment('logins', 1),))
-num_logins = collection.get('customer123').content_as[dict]['logins']
+result = collection.mutate_in('hotel_1368', (SD.increment('logins', 1),))
+num_logins = collection.get('hotel_1368').content_as[dict]['logins']
 print(f'Number of logins: {num_logins}.')
 # Number of logins: 1.
 
@@ -219,25 +242,26 @@ print(f'{player_key} has {result.content_as[int](0)} gold remaining.')
 # end::counter2[]
 
 # tag::create_parents[]
-collection.mutate_in('customer123', [SD.upsert('level_0.level_1.foo.bar.phone',
-                                               dict(
-                                                   num='311-555-0101',
-                                                   ext=16
-                                               ), create_parents=True)])
+collection.mutate_in('hotel_1368', [SD.upsert('level_0.level_1.foo.bar.phone',
+                                              dict(
+                                                  num='311-555-0101',
+                                                  ext=16
+                                              ), create_parents=True)])
 # end::create_parents[]
 
 # tag::cas1[]
-collection.mutate_in('customer123', [SD.array_append('purchases.complete', 998)])
+collection.mutate_in('hotel_1368', [SD.array_append('public_likes', 'Ann Smith')])
 # end::cas1[]
 
 # tag::cas2[]
-collection.mutate_in('customer123', [SD.array_append('purchases.complete', 999)])
+collection.mutate_in('hotel_1368', [SD.array_append('reviews', {'author': 'Nedra Cronin',
+                                                                'content': 'Very nice hotel'})])
 # end::cas2[]
 
 try:
     # tag::cas3[]
-    collection.mutate_in('customer123',
-                         [SD.array_append('purchases.complete', 999)],
+    collection.mutate_in('hotel_1368',
+                         [SD.array_append('public_likes', 'Nedra Cronin')],
                          MutateInOptions(cas=1234))
     # end::cas3[]
 except (DocumentExistsException, CASMismatchException) as ex:
@@ -248,7 +272,7 @@ except (DocumentExistsException, CASMismatchException) as ex:
 try:
     # tag::obs_durability[]
     collection.mutate_in('key',
-                         [SD.insert('username', 'dreynholm')],
+                         [SD.insert('username', 'jsmith')],
                          MutateInOptions(durability=ClientDurability(ReplicateTo.ONE,
                                                                      PersistTo.ONE)))
     # end::obs_durability[]
@@ -258,8 +282,8 @@ except CouchbaseException as ex:
 
 try:
     # tag::durability[]
-    collection.mutate_in('customer123',
-                         [SD.insert('username', 'dreynholm')],
+    collection.mutate_in('hotel_1368',
+                         [SD.insert('username', 'jsmith')],
                          MutateInOptions(durability=ServerDurability(Durability.MAJORITY)))
     # end::durability[]
 except CouchbaseException as ex:
@@ -268,8 +292,8 @@ except CouchbaseException as ex:
 
 # tag::lookup_in_any_replica[]
 try:    
-    result = collection.lookup_in_any_replica('customer123',
-                                              [SD.get('addresses.delivery.country')])
+    result = collection.lookup_in_any_replica('hotel_1368',
+                                              [SD.get('country')])
     country = result.content_as[str](0)  # 'United Kingdom'
     print(f'Country={country}')
     print(f'Is result replica={result.is_replica}')
@@ -284,8 +308,8 @@ except DocumentUnretrievableException as ex:
 # end::lookup_in_any_replica[]
 
 # tag::lookup_in_all_replicas[]
-result = collection.lookup_in_all_replicas('customer123',
-                                            [SD.get('addresses.delivery.country')])
+result = collection.lookup_in_all_replicas('hotel_1368',
+                                            [SD.get('country')])
 for res in result:
     try:
         country = res.content_as[str](0)  # 'United Kingdom'
@@ -296,3 +320,14 @@ for res in result:
                'did not have the requested field.'))
         print(f'Exception={ex}')
 # end::lookup_in_all_replicas[]
+
+# tag::xattr_write[]
+collection.mutate_in('hotel_1368',
+                     [SD.upsert('audit.reviewed_by', 'jsmith', xattr=True, create_parents=True)])
+# end::xattr_write[]
+
+# tag::xattr_read[]
+result = collection.lookup_in('hotel_1368',
+                              [SD.get('audit.reviewed_by', xattr=True)])
+reviewer = result.content_as[str](0)  # 'jsmith'
+# end::xattr_read[]

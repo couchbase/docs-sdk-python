@@ -1,3 +1,5 @@
+import time
+
 from couchbase.cluster import Cluster
 from couchbase.auth import PasswordAuthenticator
 from couchbase.management.options import CreatePrimaryQueryIndexOptions
@@ -78,3 +80,20 @@ query_res = user_cluster.query("SELECT * FROM `travel-sample` LIMIT 5;")
 for row in query_res.rows():
     print("Query row: {}".format(row))
 # end::user_operations[]
+
+# tag::change-password[]
+new_password = "new-test-passw0rd!"
+
+user_cluster = Cluster.connect(
+    "couchbase://your-ip",
+    authenticator=PasswordAuthenticator(username, pw))
+
+user_cluster.users().change_password(new_password)
+user_cluster.close()
+
+# Give the new password a moment to apply, then connect again.
+time.sleep(1)
+user_cluster = Cluster.connect(
+    "couchbase://your-ip",
+    authenticator=PasswordAuthenticator(username, new_password))
+# end::change-password[]

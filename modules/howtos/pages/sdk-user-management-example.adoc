@@ -35,6 +35,19 @@ Using a user created in the SDK to access data:
 include::devguide:example$python/provisioning_resources_users.py[tag=user_operations]
 ----
 
+Users can change their own password with `change_password`, without an administrator role.
+The user must be a local user, and the cluster must run Couchbase Server Enterprise Edition.
+The new password must meet the cluster's xref:{version-server}@server:learn:security/usernames-and-passwords.adoc#password-strengthd[password policy].
+
+After the change, connect again with the new password.
+The existing `Cluster` object still uses the old password, so its requests start to fail with authentication errors.
+The new password can take a moment to apply to the whole cluster, so retry if the first connection fails to authenticate.
+
+[source,python]
+----
+include::devguide:example$python/provisioning_resources_users.py[tag=change-password]
+----
+
 
 == Further Reading
 
