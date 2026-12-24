@@ -21,7 +21,7 @@ The few 4.0-specific changes can be found at the end of this document.
 If you are an existing Python SDK 3._x_ user considering migrating to SDK 4.0,
 you may wish to skip to the <<sdk4-specifics,SDK 4.0 specifics>> below.
 
-include::{version-common}@sdk:shared:partial$api-version.adoc[tag=api-version]
+include::{version-common}@sdk:shared:partial$compat.adoc[tag=api-version]
 
 
 include::{version-common}@sdk:shared:partial$migration.adoc[tag=intro]
@@ -756,4 +756,4 @@ In addition:
 * The changes to xref:howtos:managing-connections.adoc#connection-strings[Connection Strings] can be found documented in the https://docs.couchbase.com/sdk-api/couchbase-python-client/reference/common/options.html#couchbase.options.ClusterOptions[API reference].
 * The xref:howtos:collecting-information-and-logging.adoc[Logging] changes are not fully documented.
 
-include::{version-common}@sdk:shared:partial$archive.adoc[tag=migration]
+include::{version-common}@sdk:shared:partial$compat.adoc[tag=migration]
