@@ -29,7 +29,7 @@ include::{version-common}@sdk:shared:partial$acid-transactions.adoc[tags=mechani
 If an exception is thrown, either by the application from the lambda, or by the transaction internally, then that attempt is rolled back.
 The transaction logic may or may not be retried, depending on the exception.
 
-If the transaction is not retried then it will throw an exception, and its `message` property can be used to inspect the details of the failure.
+If the transaction is not retried then it will throw an exception, and its `inner_cause` property can be used to inspect the details of the failure.
 
 The application can use this to signal why it triggered a rollback, as so:
 

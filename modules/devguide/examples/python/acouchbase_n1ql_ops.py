@@ -10,8 +10,8 @@ from couchbase.options import ClusterOptions, QueryOptions
 async def simple_query(cluster):
     try:
         result = cluster.query(
-            "SELECT ts.* FROM `travel-sample` ts WHERE ts.`type`=$type LIMIT 10",
-            QueryOptions(named_parameters={"type": "hotel"}))
+            "SELECT ts.* FROM `travel-sample`.inventory.hotel ts WHERE ts.city=$city LIMIT 10",
+            QueryOptions(named_parameters={"city": "San Francisco"}))
         async for row in result:
             print("Found row: {}".format(row))
     except CouchbaseException as ex:

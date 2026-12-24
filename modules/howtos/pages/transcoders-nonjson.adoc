@@ -55,6 +55,22 @@ This table summarizes that information, and this more concise form will be used 
 |JSON
 |===
 
+[#choosing-which-fields-to-store]
+=== Choosing Which Fields to Store
+
+`JSONTranscoder` writes the types that the Python `json` package supports, so convert an object of your own class to a `dict` before you write it.
+To store some attributes of the object and leave out the rest, include only the attributes to store in the `dict`.
+
+This example stores `username` and `email`, and leaves out `session_id`:
+
+[source,python]
+----
+include::devguide:example$python/transcoders.py[tag=stored_fields]
+----
+
+When you replace a document, the new JSON becomes the whole document, so any field that you leave out is removed.
+To read or change some fields of a stored document, use xref:howtos:subdocument-operations.adoc[Sub-Document operations].
+
 == RawJSONTranscoder
 The `RawJSONTranscoder` provides the ability for the application to explicitly specify that the data they are storing or retrieving is JSON.
 This transcoder does not use a serializer, and always performs straight pass through of the data to the server.

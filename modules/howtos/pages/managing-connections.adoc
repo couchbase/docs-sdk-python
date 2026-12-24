@@ -105,8 +105,9 @@ couchbase://nodeA.example.com,nodeB.example.com
 couchbases://127.0.0.1?kv_timeout=2.5s&log_redaction=true
 ----
 
-The full list of recognized parameters is documented in the client settings reference.
-Any client setting with a system property name may also be specified as a connection string parameter.
+The xref:ref:client-settings.adoc[client settings reference] describes the settings.
+To set one in the connection string, use its parameter name, such as `query_timeout`.
+This works for `ClusterOptions`, `ClusterTimeoutOptions`, and `ClusterTracingOptions` settings that take text, a number, a boolean, or a duration.
 
 Boolean parameters take `true`, `yes` or `on`, or `false`, `no` or `off`, in any case.
 Any other value raises `InvalidArgumentException`, naming the parameter.
@@ -242,7 +243,7 @@ F4+FjEqAEIr1mQepDaNM0gEfVcgd2SzGhC3yhYFBAH//8W4DUot5ciEhoBs=
 -----END CERTIFICATE-----
 ----
 
-The next step is to enable encryption by connecting to a cluster with the 'couchbases://' protocol in the connection string and pass it the path to the certificate file via an Authenticator, or via '?cert_path=...' in the connection string itself.
+The next step is to enable encryption by connecting to a cluster with the 'couchbases://' protocol in the connection string and pass it the path to the certificate file via an Authenticator, or via '?trust_store_path=...' in the connection string itself.
 
 [source,python]
 ----

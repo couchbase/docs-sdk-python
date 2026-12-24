@@ -176,19 +176,19 @@ See https://github.com/pyenv/pyenv#basic-github-checkout[pyenv docs^] for detail
 
 The Python SDK has a manylinux wheel covering xref:compatibility.adoc#python-version-compat[supported versions of Python].
 
-During first-time setup:
+Install a supported version of Python:
 
 [source,console]
 ----
-$ sudo yum install gcc gcc-c++ python3-devel python3-pip
+$ sudo yum install python3.12
 ----
 
-TIP: You may need to update your installed version of CMake.
-For example, by following the steps https://idroot.us/install-cmake-centos-8[here^].
+To build the SDK from source, also install a compiler and the Python and OpenSSL headers:
 
-
-NOTE: RHEL/CentOS distributions may not provide the `python3-pip` package in the base repositories.
-It may be found in the https://fedoraproject.org/wiki/EPEL[EPEL^] repository.
+[source,console]
+----
+$ sudo yum install gcc gcc-c++ python3.12-devel openssl-devel
+----
 
 First, make sure the <<requirements,requirements>> have been installed.
 
@@ -196,7 +196,7 @@ Create a virtual environment, activate it, and install the latest Python SDK:
 
 [source,console]
 ----
-$ python3 -m venv .venv
+$ python3.12 -m venv .venv
 $ source .venv/bin/activate
 $ python -m pip install couchbase
 ----
