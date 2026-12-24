@@ -250,7 +250,8 @@ collection.mutate_in('hotel_1368', [SD.array_append('public_likes', 'Ann Smith')
 # end::cas1[]
 
 # tag::cas2[]
-collection.mutate_in('hotel_1368', [SD.array_append('public_likes', 'Nedra Cronin')])
+collection.mutate_in('hotel_1368', [SD.array_append('reviews', {'author': 'Nedra Cronin',
+                                                                'content': 'Very nice hotel'})])
 # end::cas2[]
 
 try:
