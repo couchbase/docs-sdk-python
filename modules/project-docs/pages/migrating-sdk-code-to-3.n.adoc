@@ -711,6 +711,26 @@ Also, the `unlock_gil` option is no longer available.
 ** All results should be imported from `couchbase.result`
 ** All exceptions should be imported from `couchbase.exceptions`
 ** Enumerations and Classes related to operations should be imported from that operation's path.  For example, `QueryScanConsistency` should be imported from `couchbase.n1ql` (i.e. `from couchbase.n1ql import QueryScanConsistency`)
+* The multi-operations (`get_multi`, `upsert_multi`, and so on) return successes and failures separately:
+** `results` maps each key that succeeded to its result, and `exceptions` maps each key that failed to its exception.
+`all_ok` is `True` when every key succeeded.
+`unlock_multi` returns a dictionary that maps each key to its exception, or to `None`.
+** A failed key does not raise an exception by default.
+To raise the first failure, set `return_exceptions=False`.
+** If your 2.x or 3.x code reads failures from `all_results` or `split_results()` on the exception, or checks `success` on each result, use `exceptions` instead.
++
+[source,python]
+----
+# SDK 2.x
+try:
+    ok, failed = bucket.get_multi(keys), {}
+except CouchbaseError as e:
+    ok, failed = e.split_results()
+
+# SDK 4.x
+result = collection.get_multi(keys)
+ok, failed = result.results, result.exceptions
+----
 * Changes to the async APIs (`acouchbase` and `txcouchbase`):
 ** While multi-operations (`get_multi`, `upsert_multi`, etc.) still exist for the `couchbase` API, they have been removed from the async APIs (`acouchbase` and `txcouchbase`) as each of the async APIs are built with libraries that have mechanisms to handle multi/bulk operations (`asyncio` has `asyncio.gather(...)` and `Twisted` has `DeferredList(...)`). See xref:howtos:concurrent-async-apis.adoc#asyncio-bulk-operations[Asyncio Bulk Operations] for an example.
 ** If using the `txcouchbase` API, the reactor that should be installed is the `asyncioreactor`.  Therefore, the `txcouchbase` package _needs_ to be imported prior to importing the `reactor`.  See example import below.
