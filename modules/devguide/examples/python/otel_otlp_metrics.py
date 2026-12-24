@@ -6,6 +6,7 @@ from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExp
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
+from opentelemetry.sdk.metrics.view import ExplicitBucketHistogramAggregation, View
 
 from couchbase.auth import PasswordAuthenticator
 from couchbase.cluster import Cluster
@@ -144,10 +145,18 @@ def main():
         )
         # setup a periodic reader to export metrics every 1000ms
         reader = PeriodicExportingMetricReader(exporter, export_interval_millis=1000)
-        # create the meter provider with the resource and reader, then set it as global
+        # operation durations are in seconds, so set histogram boundaries that suit them
+        view = View(
+            instrument_name='db.client.operation.duration',
+            aggregation=ExplicitBucketHistogramAggregation(
+                boundaries=[0.0001, 0.00025, 0.0005, 0.001, 0.0025, 0.005, 0.01, 0.1, 1.0, 10.0]
+            )
+        )
+        # create the meter provider with the resource, reader and view, then set it as global
         meter_provider = MeterProvider(
             resource=resource,
-            metric_readers=[reader]
+            metric_readers=[reader],
+            views=[view]
         )
         metrics.set_meter_provider(meter_provider)
 
