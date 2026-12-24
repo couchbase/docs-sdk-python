@@ -74,6 +74,28 @@ result = cluster.search('travel-sample-index',
 for row in result.rows():
     print(f'Fragments: {row.fragments}')
 
+# tag::match_operator[]
+result = cluster.search('travel-sample-index',
+                        search.SearchRequest.create(
+                            search.MatchQuery('swanky hotel',
+                                              match_operator=search.MatchOperator.AND)))
+# end::match_operator[]
+
+for row in result.rows():
+    print(f'Document Id: {row.id}')
+
+# tag::locations[]
+result = cluster.search('travel-sample-index',
+                        search.SearchRequest.create(search.MatchQuery('swanky')),
+                        SearchOptions(include_locations=True))
+
+for row in result.rows():
+    if row.locations:
+        for location in row.locations.get_all():
+            print(f'{row.id}: {location.term} in {location.field}, '
+                  f'start {location.start}, end {location.end}')
+# end::locations[]
+
 # tag::sort[]
 result = cluster.search('travel-sample-index',
                         search.SearchRequest.create(search.TermQuery('downtown')),
