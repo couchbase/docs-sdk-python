@@ -27,7 +27,10 @@ The CRUD API of the {sqlpp} Query service is mirrored by the Data Service's API,
 ----
 from couchbase.durability import Durability, ServerDurability
 from couchbase.options import UpsertOptions
+----
 
+[source,python]
+----
 include::devguide:example$python/kv_operations.py[tag=durability,indent=0]
 ----
 
