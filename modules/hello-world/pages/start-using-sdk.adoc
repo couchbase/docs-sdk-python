@@ -46,8 +46,7 @@ include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=intro-upse
 // TIP - DEE tutoral & Student record tutorial
 // include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=other-tutorials]
 
-TIP: This page walks you through a quick installation, and CRUD examples against the Data Service.
-Elsewhere in this section you can find a fully worked-through xref:hello-world:sample-application.adoc[].
+TIP: Elsewhere in this section you can find a fully worked-through xref:hello-world:sample-application.adoc[].
 //  and,
 // for those new to document (NoSQL) databases, our xref:hello-world:student-record-developer-tutorial.adoc[Student Record Tutorial].
 
