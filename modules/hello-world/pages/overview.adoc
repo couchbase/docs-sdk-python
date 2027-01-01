@@ -58,6 +58,9 @@ Vector Search::
 +
 --
 
+This example queries the `vector-sample.color.rgb-questions` collection.
+To create and load it, follow xref:{version-server}@server:vector-index:vector-index-quick-start.adoc[].
+
 [source,python]
 ----
 statement = (
