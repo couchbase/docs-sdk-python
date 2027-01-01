@@ -195,7 +195,7 @@ Timeout settings are configured using an instance of `ClusterTimeoutOptions` or 
 ----
 timeout_options=ClusterTimeoutOptions(kv_timeout=timedelta(seconds=5), query_timeout=timedelta(seconds=10))
 options=ClusterOptions(PasswordAuthenticator('username', 'password'), timeout_options=timeout_options)
-cluster.connect('couchbase://host',options)
+cluster = Cluster.connect('couchbase://host', options)
 ----
 
 Name: *Bootstrap Timeout*::
@@ -346,7 +346,7 @@ Tracing settings are configured using an instance of `ClusterTracingOptions` or 
 ----
 tracing_options=ClusterTimeoutOptions(tracing_threshold_kv=timedelta(milliseconds=5), tracing_threshold_query=timedelta(milliseconds=10))
 options=ClusterOptions(PasswordAuthenticator('username', 'password'), tracing_options=tracing_options)
-cluster.connect('couchbase://host',options)
+cluster = Cluster.connect('couchbase://host', options)
 ----
 
 Name: *Tracing Enabled*::
@@ -489,7 +489,7 @@ Tracing settings are configured using an instance of `TransactionConfig`.
 ----
 transaction_config=TransactionConfig(durability=ServerDurability(DurabilityLevel.MAJORITY), kv_timeout=timedelta(seconds=10))
 options=ClusterOptions(PasswordAuthenticator('username', 'password'), transaction_config=transaction_config)
-cluster.connect('couchbase://host',options)
+cluster = Cluster.connect('couchbase://host', options)
 ----
 
 Name: *Transaction Durability Level*::
