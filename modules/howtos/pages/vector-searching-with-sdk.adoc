@@ -52,18 +52,16 @@ wrapped inside the {name-sdk} Query API.
 .Hyperscale Index Example
 [source,python]
 ----
-  result = cluster.query(
-  "SELECT d.id, d.question, d.wanted_similar_color_from_search, " +
-  "  ARRAY_CONCAT( " +
-    "d.couchbase_search_query.knn[0].vector[0:4], " +
-    "['...'] " +
-  ") AS vector " +
-  "FROM `vector-sample`.`color`.`rgb-questions` AS d " +
-  "WHERE d.id = '#87CEEB';",
-  QueryOptions(metrics=True)
+statement = (
+    "SELECT d.id, d.question, d.wanted_similar_color_from_search, "
+    "ARRAY_CONCAT(d.couchbase_search_query.knn[0].vector[0:4], ['...']) AS vector "
+    "FROM `vector-sample`.`color`.`rgb-questions` AS d "
+    "WHERE d.id = '#87CEEB';"
+)
+result = cluster.query(statement, QueryOptions(metrics=True))
 
-    for row in result.rows():
-        print(f"Found match: {row}")
+for row in result.rows():
+    print(f"Found match: {row}")
 ----
 
 Parameterizing the query, as with xref:sqlpp-queries-with-sdk.adoc#parameterized-queries[regular queries], will allow the reuse of the xref:server:n1ql:n1ql-intro/queriesandresults.adoc#prepare-stmts[Query Plan].
@@ -72,18 +70,16 @@ This can be more efficient, unless you are doing a lot of optimization to your q
 .Parameterized Vector Query
 [source,python]
 ----
-  result = cluster.query(
-         "SELECT d.id, d.question, d.wanted_similar_color_from_search, " +
-         "  ARRAY_CONCAT( " +
-           "d.couchbase_search_query.knn[0].vector[0:4], " +
-           "['...'] " +
-         ") AS vector " +
-      "FROM `vector-sample`.`color`.`rgb-questions` AS d " +
-  	"WHERE d.id = $id;",
-  QueryOptions(named_parameters={'id': '#87CEEB'})
+statement = (
+    "SELECT d.id, d.question, d.wanted_similar_color_from_search, "
+    "ARRAY_CONCAT(d.couchbase_search_query.knn[0].vector[0:4], ['...']) AS vector "
+    "FROM `vector-sample`.`color`.`rgb-questions` AS d "
+    "WHERE d.id = $id;"
+)
+result = cluster.query(statement, QueryOptions(named_parameters={'id': '#87CEEB'}))
 
-    for row in result.rows():
-        print(f"Found match: {row}")
+for row in result.rows():
+    print(f"Found match: {row}")
 ----
 
 
