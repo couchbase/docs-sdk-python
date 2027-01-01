@@ -189,6 +189,7 @@ The query service provides an array of options to customize your query. The foll
 | `scan_consistency (QueryScanConsistency)` | Sets a different scan consistency for this query.
 | `query_context` | Allows to set target bucket and/or scope.
 | `timeout (timedelta)` | Sets how long the SDK waits for this query. The default is the `query_timeout` client setting.
+| `use_replica (bool)` | Allows the query to read documents from replicas when the active copy is unavailable. If you do not set it, the cluster's setting applies.
 |====
 
 
@@ -254,6 +255,19 @@ When the time runs out, the SDK raises a timeout exception.
 If the query is marked as readonly, this is an `UnAmbiguousTimeoutException`, and no data was changed.
 For any other query it can be an `AmbiguousTimeoutException`, which means the statement might have changed data.
 Check the data before you run the statement again.
+
+=== Read from Replica
+
+include::{version-common}@sdk:shared:partial$query-read-from-replica.adoc[tag=intro]
+
+[source,python]
+----
+include::devguide:example$python/n1ql_ops.py[tag=use_replica]
+----
+
+include::{version-common}@sdk:shared:partial$query-read-from-replica.adoc[tag=details]
+
+If the cluster runs a version earlier than Couchbase Server 7.6, the SDK raises a `FeatureUnavailableException`.
 
 ////
 TODO:  can provide once transcoders/serializers are available w/in SDK

@@ -125,6 +125,12 @@ result = cluster.query(
     QueryOptions(timeout=timedelta(seconds=10)))
 # end::timeout[]
 
+# tag::use_replica[]
+result = cluster.query(
+    "SELECT ts.* FROM `travel-sample`.inventory.hotel ts LIMIT 10",
+    QueryOptions(use_replica=True))
+# end::use_replica[]
+
 # tag::scope[]
 agent_scope = bucket.scope("inventory")
 
