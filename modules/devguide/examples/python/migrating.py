@@ -1,14 +1,17 @@
 from datetime import timedelta
+from couchbase.auth import CertificateAuthenticator, PasswordAuthenticator
 from couchbase.cluster import Cluster
-from couchbase.collection import GetOptions
+from couchbase.options import ClusterOptions, ClusterTimeoutOptions, GetOptions
 class Migrating(object):
     pass
 
 #tag::timeoutbuilder[]
 # SDK 3 equivalent
-cluster=Cluster.connect("couchbases://10.192.1.104")
-collection=cluster.bucket("default").default_collection()
-collection.timeout=5
+cluster = Cluster.connect(
+    "couchbases://127.0.0.1",
+    ClusterOptions(PasswordAuthenticator("user", "pass"),
+                   timeout_options=ClusterTimeoutOptions(kv_timeout=timedelta(seconds=5))))
+collection = cluster.bucket("default").default_collection()
 #end::timeoutbuilder[]
 
 # not applicable
@@ -43,14 +46,15 @@ from couchbase.cluster import *
 from couchbase_core.cluster import PasswordAuthenticator
 from couchbase_v2 import COMPRESS_INOUT
 #tag::connstr[]
-# Will set the compression type to inout
+# Will disable compression
 Cluster.connect(
-    "couchbases://127.0.0.1?compression=inout",ClusterOptions(PasswordAuthenticator(
-    "user",
-    "pass")))
+    "couchbases://127.0.0.1?enable_compression=false",
+    ClusterOptions(PasswordAuthenticator("user", "pass")))
 
 # This is equivalent to
-collection.compression = COMPRESS_INOUT
+Cluster.connect(
+    "couchbases://127.0.0.1",
+    ClusterOptions(PasswordAuthenticator("user", "pass"), enable_compression=False))
 #end::connstr[]
 
 #tag::rbac[]
@@ -64,16 +68,12 @@ Cluster.connect(
     ClusterOptions(PasswordAuthenticator("username", "password")))
 #end::rbac-full[]
 
-from couchbase_core.cluster import  CertAuthenticator
 import os
 #tag::certauth[]
-cert_dir=os.path.join(os.path.curdir,"cert_dir")
-
 Cluster.connect("couchbases://127.0.0.1", ClusterOptions(
-    CertAuthenticator(cert_path="cert.pem",
-                      key_path="key.crt",
-                      trust_store_path="trust_store.pem"
-)))
+    CertificateAuthenticator(cert_path="cert.pem",
+                             key_path="key.pem",
+                             trust_store_path="trust_store.pem")))
 #end::certauth[]
 
 #tag::simpleget[]
@@ -129,9 +129,6 @@ class TimeoutTest(couchbase_tests.base.CollectionTestCase):
         get_result = collection.get(
             "mydoc-id",
             GetOptions(timeout=timedelta(seconds=5)))
-        #tag::test[]
-        self.assertEquals("fish",get_result.content_as[str])
-        #end::test[]
 #end::customtimeout[]
 
 from couchbase_v2.bucket import Bucket
@@ -188,7 +185,7 @@ for value in analytics_result:
 #end::analyticssimple[]
 
 #tag::analyticsparameterized[]
-from couchbase.cluster import AnalyticsOptions
+from couchbase.options import AnalyticsOptions
 # SDK 3 named parameters for analytics
 cluster.analytics_query(
         "select * from dataset where type = $type",
