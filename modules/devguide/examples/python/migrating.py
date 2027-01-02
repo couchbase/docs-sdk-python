@@ -46,14 +46,15 @@ from couchbase.cluster import *
 from couchbase_core.cluster import PasswordAuthenticator
 from couchbase_v2 import COMPRESS_INOUT
 #tag::connstr[]
-# Will set the compression type to inout
+# Will disable compression
 Cluster.connect(
-    "couchbases://127.0.0.1?compression=inout",ClusterOptions(PasswordAuthenticator(
-    "user",
-    "pass")))
+    "couchbases://127.0.0.1?enable_compression=false",
+    ClusterOptions(PasswordAuthenticator("user", "pass")))
 
 # This is equivalent to
-collection.compression = COMPRESS_INOUT
+Cluster.connect(
+    "couchbases://127.0.0.1",
+    ClusterOptions(PasswordAuthenticator("user", "pass"), enable_compression=False))
 #end::connstr[]
 
 #tag::rbac[]
@@ -69,8 +70,6 @@ Cluster.connect(
 
 import os
 #tag::certauth[]
-cert_dir=os.path.join(os.path.curdir,"cert_dir")
-
 Cluster.connect("couchbases://127.0.0.1", ClusterOptions(
     CertificateAuthenticator(cert_path="cert.pem",
                              key_path="key.pem",
