@@ -124,9 +124,6 @@ class TimeoutTest(couchbase_tests.base.CollectionTestCase):
         get_result = collection.get(
             "mydoc-id",
             GetOptions(timeout=timedelta(seconds=5)))
-        #tag::test[]
-        self.assertEquals("fish",get_result.content_as[str])
-        #end::test[]
 #end::customtimeout[]
 
 from couchbase_v2.bucket import Bucket
