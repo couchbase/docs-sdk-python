@@ -19,7 +19,7 @@ from couchbase.options import AnalyticsOptions
 # tag::create[]
 
 # needed for cluster creation
-from acouchbase.cluster import Cluster
+from acouchbase.cluster import AsyncCluster
 from couchbase.options import ClusterOptions
 from couchbase.auth import PasswordAuthenticator
 
