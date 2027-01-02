@@ -54,6 +54,8 @@ If you wish to only modify certain parts of a document, you can use xref:subdocu
 
 [source,python]
 ----
+import couchbase.subdocument as SD
+
 collection.mutate_in("customer123", [SD.upsert("fax", "311-555-0151")])
 ----
 
@@ -94,6 +96,8 @@ include::{version-common}@sdk:shared:partial$documents.adoc[tag=counters1]
 
 [source,python]
 ----
+from couchbase.options import DecrementOptions, DeltaValue, IncrementOptions, SignedInt64
+
 binary = collection.binary()
 
 # Creates the counter at 100, since it does not exist yet
@@ -106,6 +110,8 @@ include::{version-common}@sdk:shared:partial$documents.adoc[tag=counters2]
 
 [source,python]
 ----
+from couchbase.options import ReplaceOptions
+
 rv = collection.get('counter_id')
 value, cas = rv.content_as[int], rv.cas
 if should_increment_value(value):
