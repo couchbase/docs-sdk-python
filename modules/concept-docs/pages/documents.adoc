@@ -54,6 +54,8 @@ If you wish to only modify certain parts of a document, you can use xref:subdocu
 
 [source,python]
 ----
+import couchbase.subdocument as SD
+
 collection.mutate_in("customer123", [SD.upsert("fax", "311-555-0151")])
 ----
 
@@ -83,7 +85,9 @@ You can also retrieve _parts_ of documents using xref:subdocument-operations.ado
 
 [source,python]
 ----
-name, email = cb.retrieve_in('user:kingarthur', 'contact.name', 'contact.email')
+result = collection.lookup_in('user:kingarthur',
+                              [SD.get('contact.name'), SD.get('contact.email')])
+name, email = result.content_as[str](0), result.content_as[str](1)
 ----
 
 // Counters
@@ -92,22 +96,26 @@ include::{version-common}@sdk:shared:partial$documents.adoc[tag=counters1]
 
 [source,python]
 ----
->>> cb.counter('counter_id', delta=20, initial=100).value
-100L
->>> cb.counter('counter_id', delta=1).value
-101L
->>> cb.counter('counter_id', delta=-50).value
-51L
+from couchbase.options import DecrementOptions, DeltaValue, IncrementOptions, SignedInt64
+
+binary = collection.binary()
+
+# Creates the counter at 100, since it does not exist yet
+binary.increment('counter_id', IncrementOptions(delta=DeltaValue(20), initial=SignedInt64(100))).content  # 100
+binary.increment('counter_id', IncrementOptions(delta=DeltaValue(1))).content  # 101
+binary.decrement('counter_id', DecrementOptions(delta=DeltaValue(50))).content  # 51
 ----
 
 include::{version-common}@sdk:shared:partial$documents.adoc[tag=counters2]
 
 [source,python]
 ----
-rv = cb.get('counter_id')
-value, cas = rv.value, rv.cas
+from couchbase.options import ReplaceOptions
+
+rv = collection.get('counter_id')
+value, cas = rv.content_as[int], rv.cas
 if should_increment_value(value):
-  cb.upsert('counter_id', value + increment_amount, cas=cas)
+    collection.replace('counter_id', value + increment_amount, ReplaceOptions(cas=cas))
 ----
 
 include::{version-common}@sdk:shared:partial$documents.adoc[tag=counters3]
